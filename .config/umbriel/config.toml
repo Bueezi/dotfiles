@@ -36,6 +36,10 @@ bit_depth = 10
 scale = 1.35
 bit_depth = 10
 
+[input.keyboard]   # any of these replaces the whole system keymap
+layout = "us"
+options = "caps:escape"
+
 [input.cursor]   # theme/size: session.nix
 hide_when_typing = true
 
