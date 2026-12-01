@@ -150,7 +150,7 @@ default_scrolling_extent = 1.0
 "Mod+Shift+D" = { action = "spawn ~/.config/umbriel/run.sh focus io.github.yapfast.Yapfast yapfast", repeat = false }
 "Mod+I" = { action = "spawn ~/.config/umbriel/run.sh focus steam steam", repeat = false }
 "Mod+Shift+E" = { action = "spawn foot --app-id=yazi yazi", repeat = false }
-"Mod+E" = { action = "spawn foot --app-id=yazi-side fish -C f", repeat = false }
+"Mod+E" = { action = "spawn foot --app-id=yazi-side tmux new-session fish -C f", repeat = false }
 "Mod+U" = { action = "spawn librewolf https://toledo.kuleuven.be/portal/", repeat = false }
 "Mod+Y" = { action = "spawn ~/.config/umbriel/run.sh toggle ytmusic ytmusic", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }

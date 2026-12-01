@@ -43,14 +43,15 @@ address = "Belgium"
 [lockscreen]
 transition_duration = 400
 
-# Layout for DP-2 (2560x1440); on the laptop Noctalia rescales the positions, not the sizes
+# One layout per output: DP-2 (2560x1440) and eDP-1 below
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = ["lockscreen-widget-card-back", "lockscreen-widget-card", "lockscreen-widget-title", "lockscreen-widget-time", "lockscreen-widget-date", "lockscreen-widget-volume", "lockscreen-widget-sysmon", "lockscreen-widget-visualizer", "lockscreen-login-box@DP-2", "lockscreen-login-box@eDP-1"]
+widget_order = ["lockscreen-widget-card-back", "lockscreen-widget-card", "lockscreen-widget-title", "lockscreen-widget-time", "lockscreen-widget-date", "lockscreen-widget-volume", "lockscreen-widget-sysmon", "lockscreen-widget-visualizer", "lockscreen-login-box@DP-2", "lockscreen-widget-card-back@eDP-1", "lockscreen-widget-card@eDP-1", "lockscreen-widget-title@eDP-1", "lockscreen-widget-time@eDP-1", "lockscreen-widget-date@eDP-1", "lockscreen-widget-volume@eDP-1", "lockscreen-widget-sysmon@eDP-1", "lockscreen-widget-visualizer@eDP-1", "lockscreen-login-box@eDP-1"]
 
 [lockscreen_widgets.widget.lockscreen-widget-card-back]
 type = "label"
+output = "DP-2"
 cx = 1295.0
 cy = 793.0
 box_width = 480.0
@@ -67,6 +68,7 @@ shadow = false
 
 [lockscreen_widgets.widget.lockscreen-widget-card]
 type = "label"
+output = "DP-2"
 cx = 1280.0
 cy = 778.0
 box_width = 480.0
@@ -82,6 +84,7 @@ shadow = false
 
 [lockscreen_widgets.widget.lockscreen-widget-title]
 type = "label"
+output = "DP-2"
 cx = 1280.0
 cy = 550.0
 box_width = 320.0
@@ -97,6 +100,7 @@ background = false
 
 [lockscreen_widgets.widget.lockscreen-widget-time]
 type = "clock"
+output = "DP-2"
 cx = 1280.0
 cy = 700.0
 box_width = 420.0
@@ -112,6 +116,7 @@ background = false
 
 [lockscreen_widgets.widget.lockscreen-widget-date]
 type = "clock"
+output = "DP-2"
 cx = 1280.0
 cy = 774.0
 box_width = 240.0
@@ -128,6 +133,7 @@ background = false
 
 [lockscreen_widgets.widget.lockscreen-widget-volume]
 type = "volume"
+output = "DP-2"
 cx = 1157.0
 cy = 882.0
 box_width = 205.0
@@ -141,6 +147,7 @@ background_color = "surface_container"
 
 [lockscreen_widgets.widget.lockscreen-widget-sysmon]
 type = "sysmon"
+output = "DP-2"
 cx = 1403.0
 cy = 882.0
 box_width = 205.0
@@ -156,6 +163,7 @@ background_color = "surface_container"
 
 [lockscreen_widgets.widget.lockscreen-widget-visualizer]
 type = "audio_visualizer"
+output = "DP-2"
 cx = 1280.0
 cy = 1105.0
 box_width = 760.0
@@ -180,16 +188,145 @@ box_height = 196.0
 placement_width = 2560.0
 placement_height = 1440.0
 
-# One per output: without it Noctalia writes its own lockscreen_widgets (disabled) to settings.toml
+# Laptop (eDP-1, 1600x1066 logical): the same layout, moved, since Noctalia rescales positions but not sizes
+[lockscreen_widgets.widget."lockscreen-widget-card-back@eDP-1"]
+type = "label"
+output = "eDP-1"
+cx = 815.0
+cy = 393.0
+box_width = 480.0
+box_height = 370.0
+rotation = -0.12
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-card-back@eDP-1".settings]
+title = ""
+background_color = "surface_container"
+background_opacity = 0.6
+shadow = false
+
+[lockscreen_widgets.widget."lockscreen-widget-card@eDP-1"]
+type = "label"
+output = "eDP-1"
+cx = 800.0
+cy = 378.0
+box_width = 480.0
+box_height = 370.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-card@eDP-1".settings]
+title = ""
+background_opacity = 0.9
+shadow = false
+
+[lockscreen_widgets.widget."lockscreen-widget-title@eDP-1"]
+type = "label"
+output = "eDP-1"
+cx = 800.0
+cy = 150.0
+box_width = 320.0
+box_height = 50.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-title@eDP-1".settings]
+title = "L O C K E D"
+font_family = "Iosevka Nerd Font Mono"
+background = false
+
+[lockscreen_widgets.widget."lockscreen-widget-time@eDP-1"]
+type = "clock"
+output = "eDP-1"
+cx = 800.0
+cy = 300.0
+box_width = 420.0
+box_height = 150.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-time@eDP-1".settings]
+format = "{:%H:%M}"
+center_text = true
+background = false
+
+[lockscreen_widgets.widget."lockscreen-widget-date@eDP-1"]
+type = "clock"
+output = "eDP-1"
+cx = 800.0
+cy = 374.0
+box_width = 240.0
+box_height = 34.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-date@eDP-1".settings]
+format = "{:%a, %b %d}"
+center_text = true
+font_family = "Iosevka Nerd Font Mono"
+background = false
+
+[lockscreen_widgets.widget."lockscreen-widget-volume@eDP-1"]
+type = "volume"
+output = "eDP-1"
+cx = 677.0
+cy = 482.0
+box_width = 205.0
+box_height = 110.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-volume@eDP-1".settings]
+background_color = "surface_container"
+
+[lockscreen_widgets.widget."lockscreen-widget-sysmon@eDP-1"]
+type = "sysmon"
+output = "eDP-1"
+cx = 923.0
+cy = 482.0
+box_width = 205.0
+box_height = 110.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-sysmon@eDP-1".settings]
+stat = "cpu_usage"
+stat2 = "cpu_temp"
+background_color = "surface_container"
+
+[lockscreen_widgets.widget."lockscreen-widget-visualizer@eDP-1"]
+type = "audio_visualizer"
+output = "eDP-1"
+cx = 800.0
+cy = 705.0
+box_width = 760.0
+box_height = 110.0
+rotation = 0.0
+placement_width = 1600.0
+placement_height = 1066.0
+
+[lockscreen_widgets.widget."lockscreen-widget-visualizer@eDP-1".settings]
+bands = 48
+mirrored = true
+centered = false
+background = false
+
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
 type = "login_box"
 output = "eDP-1"
-cx = 1280.0
-cy = 1258.0
+cx = 800.0
+cy = 858.0
 box_width = 810.0
 box_height = 196.0
-placement_width = 2560.0
-placement_height = 1440.0
+placement_width = 1600.0
+placement_height = 1066.0
 
 [shell]
 umbriel_audio_provider_enabled = true
