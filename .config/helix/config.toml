@@ -19,6 +19,12 @@ focus-lost = true
 after-delay.enable = true
 after-delay.timeout = 1000
 
+[keys.normal]
+"C-s" = "split_selection_on_newline"
+
+[keys.select]
+"C-s" = "split_selection_on_newline"
+
 [keys.normal.space]
 x = ":toggle end-of-line-diagnostics hint disable"
 # Save, compile and run in the Alt+t shell pane (tmux/term.sh); M asks for arguments
