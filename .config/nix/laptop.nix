@@ -5,14 +5,12 @@
     services.udev.extraRules = ''
       SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", RUN+="${pkgs.power-profiles-daemon}/bin/powerprofilesctl set power-saver"
       SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", RUN+="${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced"
+      # Panel ABM (0-4): dims the backlight, brightens the image
+      SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", RUN+="${pkgs.bash}/bin/sh -c 'echo 2 > /sys/class/drm/card*-eDP-1/amdgpu/panel_power_savings'"
+      SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", RUN+="${pkgs.bash}/bin/sh -c 'echo 0 > /sys/class/drm/card*-eDP-1/amdgpu/panel_power_savings'"
     '';
 
-    # Realtek (rtw89) Wi-Fi card fix
-    networking.networkmanager.wifi.powersave = false;
-    boot.extraModprobeConfig = ''
-      options rtw89_core disable_ps_mode=y
-      options rtw89_pci disable_aspm_l1=y disable_aspm_l1ss=y disable_clkreq=y
-    '';
+    powerManagement.powertop.enable = true;
 
     hardware.bluetooth.powerOnBoot = true;
 
