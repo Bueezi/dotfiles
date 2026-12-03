@@ -142,6 +142,7 @@ default_scrolling_extent = 1.0
 "Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod+Shift+Return" = { action = "spawn foot --app-id=foot-float", repeat = false }
+"Mod+B" = { action = "spawn foot --app-id=foot-float -o 'font=Iosevka Nerd Font:size=16' btop", repeat = false }
 "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod" = "spawn true"   # Umbriel has no unbind
 "Mod+X" = { action = "spawn ~/.config/umbriel/run.sh focus librewolf librewolf", repeat = false }
