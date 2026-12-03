@@ -1,6 +1,8 @@
 export PATH
 export MAKEFLAGS="-j$(nproc)"
 
+export C_INCLUDE_PATH="$HOME/code/c/lib"
+
 [[ $- != *i* ]] && return
 
 alias ls='ls --color=auto'

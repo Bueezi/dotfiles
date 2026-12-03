@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-I/home/ben/code/c/lib] # same as C_INCLUDE_PATH: clangd ignores it

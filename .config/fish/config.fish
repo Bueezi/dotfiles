@@ -1,4 +1,5 @@
 set -gx MAKEFLAGS -j(nproc)
+set -gx C_INCLUDE_PATH ~/code/c/lib
 
 if status is-interactive
     # Light mode: switch this foot window to its light colours
