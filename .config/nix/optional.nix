@@ -15,11 +15,7 @@ in
         "L /home/ben/.cache/huggingface - - - - /mnt/nvme/Documents/huggingface"
         "L /home/ben/.lmstudio - - - - /mnt/nvme/Documents/lm-studio"   # LM Studio's old GGUFs
       ];
-      # Not in 26.05 yet: unstable's package file
-      environment.systemPackages = [
-        (pkgs.callPackage (builtins.fetchurl
-          "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/by-name/un/unsloth-desktop/package.nix") { })
-      ];
+      environment.systemPackages = [ pkgs.unsloth-desktop ];
     })
     (lib.mkIf upscayl {
       environment.systemPackages = [ pkgs.upscayl ];

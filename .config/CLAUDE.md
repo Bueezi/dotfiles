@@ -9,7 +9,7 @@ My real config (not a template): a bare Git repo `~/.dotfiles` with `$HOME` as w
 | Boot | LUKS (`cryptroot`), Secure Boot, TPM2 unlock | same |
 | Scripts | no `/sys/class/power_supply/BAT0` | `BAT0` exists |
 
-NixOS 26.05, channel-based (not a flake system). Per machine: `laptop.nix` / `desktop.nix` / `gaming.nix` in Nix (each one `lib.mkIf` on `isLaptop`), the `BAT0` test in scripts.
+NixOS 26.11, channel-based (not a flake system). Per machine: `laptop.nix` / `desktop.nix` / `gaming.nix` in Nix (each one `lib.mkIf` on `isLaptop`), the `BAT0` test in scripts.
 
 ## Rules
 
