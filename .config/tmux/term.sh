@@ -27,4 +27,7 @@ tmux select-pane -t "$p"
 if [ "$(tmux display -p -t "$p" '#{pane_current_command}')" != fish ]; then
     exec tmux display-message "Terminal busy: stop what runs there first"
 fi
+# Leave copy mode and fish's Ctrl+R search, or they swallow the keys (fish needs the pause)
+tmux copy-mode -q -t "$p"
+tmux send-keys -t "$p" C-c; sleep 0.1
 tmux send-keys -t "$p" "$cmd" Enter
