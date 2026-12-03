@@ -55,6 +55,11 @@ command = "sqls"
 name = "sql"
 language-servers = ["sqls"]
 
+# Else it installs gems and leaves a .ruby-lsp folder where you open a file
+[language-server.ruby-lsp]
+command = "ruby-lsp"
+environment = { BUNDLE_GEMFILE = "/dev/null" }
+
 [[language]]
 name = "latex"
 soft-wrap.enable = true

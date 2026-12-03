@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gu ["message"]: add everything in this repo, commit, push
+# gu ["message"]: pull, add everything in this repo, commit, push
 
 root=$(git rev-parse --show-toplevel) && cd "$root" || exit
 # cu syncs these, and a plain commit in ~/Documents/sync breaks it
@@ -12,6 +12,8 @@ names() {
             END { if (NR) print w s (NR > 6 ? " +" NR - 6 " more" : "") }'
 }
 
+# A new branch has nothing to pull yet
+if git rev-parse -q --verify '@{u}' >/dev/null 2>&1; then git pull --no-edit || exit; fi
 git add . || exit
 if ! git diff --cached --quiet; then
     msg=${1:-$({ names added A; names updated MT; names removed D; } | paste -sd , | sed 's/,/, /g')}

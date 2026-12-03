@@ -9,6 +9,9 @@ case $1 in
     *.cpp|*.cc) g++ -g -Wall -Wextra "$1" -o "$bin" && "$bin" $args ;;
     *.rs)       rustc -g "$1" -o "$bin" && "$bin" $args ;;
     *.py)       python3 "$1" $args ;;
+    *.lua)      lua "$1" $args ;;
+    *.rb)       ruby "$1" $args ;;
+    *.nim)      nim c --hints:off -o:"$bin" "$1" && "$bin" $args ;;
     *)          echo "No run command for $1"; false ;;
 esac
 printf '\n[exit %s]\n' "$?"
