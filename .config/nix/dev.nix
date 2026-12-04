@@ -21,7 +21,7 @@ in
     # Helix with plugin support
     (symlinkJoin {
       name = "helix"; paths = [ steelix ]; nativeBuildInputs = [ makeWrapper ];
-      postBuild = "wrapProgram $out/bin/hx --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" ])}";
+      postBuild = "wrapProgram $out/bin/hx --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" "tmux-navigator" ])}";
     })
     nodejs rustc cargo lean4 lua ruby nim nimble podman-compose sqlite-interactive # nimlangserver crashes without nimble
     distrobox distroshelf

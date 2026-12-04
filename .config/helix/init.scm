@@ -3,6 +3,7 @@
 (require "helix/keymaps.scm")
 (require "smooth-scroll/smooth-scroll.scm")
 (require "oil/oil.scm")
+(require (prefix-in navigator. "tmux-navigator/navigator.scm"))
 
 ; Here, not in config.toml: Helix without plugins rejects unknown commands there
 (keymap (global)
@@ -11,7 +12,16 @@
     (C-u ":half-page-up-smooth")
     (pagedown ":page-down-smooth")
     (pageup ":page-up-smooth")
-    (- ":oil")))
+    (- ":oil")
+    (A-h ":navigator.move-left")
+    (A-j ":navigator.move-down")
+    (A-k ":navigator.move-up")
+    (A-l ":navigator.move-right"))
+  (insert
+    (A-h ":navigator.move-left")
+    (A-j ":navigator.move-down")
+    (A-k ":navigator.move-up")
+    (A-l ":navigator.move-right")))
 
 (define oil-keys (deep-copy-global-keybindings))
 (merge-keybindings oil-keys

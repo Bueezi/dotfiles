@@ -7,6 +7,7 @@
     fetch   = { url = "github:areofyl/fetch";                           flake = false; };
     helix-oil           = { url = "github:Ra77a3l3-jar/oil.hx";            flake = false; };
     helix-notify        = { url = "github:chuwy/notify.hx";                flake = false; };
+    helix-tmux-navigator = { url = "github:piotrkwarcinski/hx-tmux-navigator"; flake = false; };
     helix-smooth-scroll = { url = "github:thomasschafer/smooth-scroll.hx"; flake = false; };
   };
 

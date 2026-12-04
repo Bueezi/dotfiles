@@ -80,6 +80,22 @@
         "type": "github"
       }
     },
+    "helix-tmux-navigator": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1754936716,
+        "narHash": "sha256-5NK318B17iJZ81D5svLGnAy/ke8zW5nfEQouzdynlp0=",
+        "owner": "piotrkwarcinski",
+        "repo": "hx-tmux-navigator",
+        "rev": "e6f28c5c7e4182a003e9e0bdddbec6c6284ec621",
+        "type": "github"
+      },
+      "original": {
+        "owner": "piotrkwarcinski",
+        "repo": "hx-tmux-navigator",
+        "type": "github"
+      }
+    },
     "portal": {
       "flake": false,
       "locked": {
@@ -103,6 +119,7 @@
         "helix-notify": "helix-notify",
         "helix-oil": "helix-oil",
         "helix-smooth-scroll": "helix-smooth-scroll",
+        "helix-tmux-navigator": "helix-tmux-navigator",
         "portal": "portal",
         "umbriel": "umbriel"
       }
