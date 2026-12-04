@@ -39,6 +39,9 @@ enabled = true
 
 [location]   # the country, not a city: this repo is public
 address = "Belgium"
+custom_schedule = true   # night light; fades over the hour around each time
+sunset = "21:30"
+sunrise = "06:00"
 
 [lockscreen]
 transition_duration = 400

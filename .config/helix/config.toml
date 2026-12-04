@@ -26,9 +26,11 @@ after-delay.enable = true
 after-delay.timeout = 1000
 
 [keys.normal]
+X = "select_line_above"
 "C-s" = "split_selection_on_newline"
 
 [keys.select]
+X = "select_line_above"
 "C-s" = "split_selection_on_newline"
 
 [keys.normal.space]

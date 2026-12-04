@@ -2,7 +2,6 @@
 (require "helix/misc.scm")
 (require "helix/keymaps.scm")
 (require "smooth-scroll/smooth-scroll.scm")
-(require "oil/oil.scm")
 (require (prefix-in navigator. "tmux-navigator/navigator.scm"))
 
 ; Here, not in config.toml: Helix without plugins rejects unknown commands there
@@ -12,7 +11,7 @@
     (C-u ":half-page-up-smooth")
     (pagedown ":page-down-smooth")
     (pageup ":page-up-smooth")
-    (- ":oil")
+    (- ":open-oil")
     (A-h ":navigator.move-left")
     (A-j ":navigator.move-down")
     (A-k ":navigator.move-up")
@@ -23,10 +22,15 @@
     (A-k ":navigator.move-up")
     (A-l ":navigator.move-right")))
 
-(define oil-keys (deep-copy-global-keybindings))
-(merge-keybindings oil-keys
-  (hash "normal" (hash "-" ":oil-up" "ret" ":oil-enter" "C-s" ":oil-save")))
-(set-global-buffer-or-extension-keymap (hash OIL-BUFFER-NAME oil-keys))
+; Loaded on first use: it adds 0.14 s to every start
+(define (open-oil)
+  (eval-string "(require \"oil/oil.scm\")
+    (define oil-keys (deep-copy-global-keybindings))
+    (merge-keybindings oil-keys
+      (hash \"normal\" (hash \"-\" \":oil-up\" \"ret\" \":oil-enter\" \"C-s\" \":oil-save\")))
+    (set-global-buffer-or-extension-keymap (hash OIL-BUFFER-NAME oil-keys))
+    (oil)"))
+(provide open-oil)
 
 ; Discord presence
 (define presence
