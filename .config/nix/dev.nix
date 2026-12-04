@@ -1,5 +1,12 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
+let
+  # Helix plugins (loaded in helix/init.scm): main, locked in noctalia/flake.lock until `rb -u`
+  plugin = name: with (lib.importJSON ./noctalia/flake.lock).nodes."helix-${name}".locked; {
+    inherit name;
+    path = builtins.fetchTarball { url = "https://github.com/${owner}/${repo}/archive/${rev}.tar.gz"; sha256 = narHash; };
+  };
+in
 {
   environment.systemPackages = with pkgs; [
     (makeDesktopItem {
@@ -11,7 +18,12 @@
       name = "vscodium"; paths = [ vscodium ]; nativeBuildInputs = [ makeWrapper ];
       postBuild = "wrapProgram $out/bin/codium --add-flags --password-store=gnome-libsecret";
     })
-    helix nodejs rustc cargo lean4 lua ruby nim nimble podman-compose sqlite-interactive # nimlangserver crashes without nimble
+    # Helix with plugin support
+    (symlinkJoin {
+      name = "helix"; paths = [ steelix ]; nativeBuildInputs = [ makeWrapper ];
+      postBuild = "wrapProgram $out/bin/hx --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" ])}";
+    })
+    nodejs rustc cargo lean4 lua ruby nim nimble podman-compose sqlite-interactive # nimlangserver crashes without nimble
     distrobox distroshelf
     android-tools
     (texliveBasic.withPackages (ps: with ps; [ collection-latex collection-latexrecommended collection-fontsrecommended collection-fontsextra collection-latexextra collection-langeuropean latexmk ])) gdb openssl

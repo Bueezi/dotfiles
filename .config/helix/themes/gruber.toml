@@ -1,0 +1,11 @@
+inherits = "gruber-darker"
+
+"ui.popup" = { fg = "bg4", bg = "bg0" }
+"ui.popup.info" = { fg = "bg4", bg = "bg0" }
+"ui.help" = { fg = "fg0", bg = "bg0" }
+"ui.menu" = { fg = "#b4b4c0", bg = "bg0" } # also colours the border
+"ui.menu.selected" = { fg = "bg0", bg = "niagara0", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "bg4", bg = "bg0" }
+"ui.window" = { fg = "bg4" }
+"ui.bufferline" = { fg = "bg4", bg = "bg0" }
+"ui.bufferline.active" = { fg = "yellow0", bg = "bg1", modifiers = ["bold"] }

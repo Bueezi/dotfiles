@@ -32,6 +32,54 @@
         "type": "github"
       }
     },
+    "helix-notify": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1774848700,
+        "narHash": "sha256-shKUVnJw2j0yYO+mTHsKie+d1VrJGWDTRul+PTpqlhs=",
+        "owner": "chuwy",
+        "repo": "notify.hx",
+        "rev": "0a328073e6d3e5041346374ae747c275ab8ce746",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chuwy",
+        "repo": "notify.hx",
+        "type": "github"
+      }
+    },
+    "helix-oil": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793555397,
+        "narHash": "sha256-FaF5NHSQyPWfwvBC/LS3w2rG4fvOqaj+pL76TLXRrIw=",
+        "owner": "Ra77a3l3-jar",
+        "repo": "oil.hx",
+        "rev": "8c5b8c8f5eea4a0232a838a88fdb1a072bd8bfee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Ra77a3l3-jar",
+        "repo": "oil.hx",
+        "type": "github"
+      }
+    },
+    "helix-smooth-scroll": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1763025298,
+        "narHash": "sha256-4lxGZrT4cEcg3jqae3uJGGGCSy4WeVZeJ0hIApMb7jY=",
+        "owner": "thomasschafer",
+        "repo": "smooth-scroll.hx",
+        "rev": "1ed8b088e465fb139389c36ad158ba4a2d9e1bbc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thomasschafer",
+        "repo": "smooth-scroll.hx",
+        "type": "github"
+      }
+    },
     "portal": {
       "flake": false,
       "locked": {
@@ -52,6 +100,9 @@
       "inputs": {
         "claude-desktop": "claude-desktop",
         "fetch": "fetch",
+        "helix-notify": "helix-notify",
+        "helix-oil": "helix-oil",
+        "helix-smooth-scroll": "helix-smooth-scroll",
         "portal": "portal",
         "umbriel": "umbriel"
       }

@@ -1,6 +1,6 @@
 # theme = "gruvbox_light"
 # theme = "adwaita-dark"
-theme = "gruber-darker"
+theme = "gruber"
 
 [editor]
 completion-trigger-len = 1
@@ -11,8 +11,14 @@ bufferline = "multiple"
 end-of-line-diagnostics = "disable" #"hint"
 inline-diagnostics.cursor-line = "disable"
 indent-guides.render = true
+popup-border = "all"
+color-modes = true
 # cursor-shape.insert = "bar"
 line-number = "relative"
+
+[editor.statusline]
+right = ["diagnostics", "selections", "register", "version-control", "position", "file-type"]
+mode = { normal = "NORMAL", insert = "INSERT", select = "SELECT" }
 
 [editor.auto-save]
 focus-lost = true
