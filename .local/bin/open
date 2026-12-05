@@ -1,0 +1,3 @@
+#!/bin/sh
+# open file...: xdg-open, detached (it waits for the app without a full desktop)
+for f in "$@"; do setsid -f xdg-open "$f" >/dev/null 2>&1; done

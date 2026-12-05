@@ -2,6 +2,9 @@
 name = "python"
 language-servers = ["basedpyright", "ruff"]
 
+[language-server.ruff.config.settings.lint]
+select = ["F", "E9"]
+
 [language-server.basedpyright.config.basedpyright.analysis]
 typeCheckingMode = "off"
 

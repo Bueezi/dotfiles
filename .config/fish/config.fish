@@ -60,6 +60,9 @@ if status is-interactive
     function __hx_select # nothing selected: take the character under the cursor
         test -n "$(commandline -s)"; or commandline -f begin-selection
     end
+    function __hx_unselect
+        test -z "$(commandline -s)"; or commandline -f end-selection
+    end
     function __hx_edge -a side # go to the start (-B) or end (-E) of the selection
         test -n "$(commandline -s)"; and commandline -C (commandline $side)
     end
@@ -68,8 +71,12 @@ if status is-interactive
         bind --preset -e -- (string unescape -- $seq)
     end
     # every other movement or edit drops the selection first
-    for key in left right up down home end h j k l 0 \$ ^ f t F T p P u I A o O escape
+    for key in left right home end h l 0 \$ ^ f t F T p P u I A o O escape
         bind --preset -M default $key 2>/dev/null | string match -r '^bind --preset (?!-M).*' | string replace -r '^bind --preset ((?:-m \w+ )?\S+) ' 'bind $1 end-selection ' | source
+    end
+    # an unconditional end-selection would end the history search: k/up only reached one entry
+    for key in up down j k
+        bind --preset -M default $key 2>/dev/null | string match -r '^bind --preset (?!-M).*' | string replace -r '^bind --preset ((?:-m \w+ )?\S+) ' 'bind $1 __hx_unselect ' | source
     end
     for key in w W b B e E
         bind $key end-selection "__hx_word $key; commandline -C \$__hx_anchor" begin-selection 'commandline -C $__hx_head'
