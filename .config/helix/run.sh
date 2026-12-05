@@ -12,6 +12,10 @@ case $1 in
     *.lua)      lua "$1" $args ;;
     *.rb)       ruby "$1" $args ;;
     *.nim)      nim c --hints:off -o:"$bin" "$1" && "$bin" $args ;;
+    *.js|*.mjs) node "$1" $args ;;
+    # enums/namespaces need --experimental-transform-types
+    *.ts|*.mts) node --disable-warning=ExperimentalWarning "$1" $args ;;
+    *.typ)      typst compile "$1" && setsid -f xdg-open "${1%.*}.pdf" >/dev/null 2>&1 ;;
     *)          echo "No run command for $1"; false ;;
 esac
 printf '\n[exit %s]\n' "$?"
