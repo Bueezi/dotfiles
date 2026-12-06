@@ -371,6 +371,8 @@ output_path = "$XDG_CACHE_HOME/wal/colors.json"
 post_hook = "noctalia firefox-theme update"
 
 [hooks]
+# Every output to 100% at login; retried because ddcutil finds the desktop monitor late
+started = "for o in $(umbriel outputs --json | jq -r '.[].name'); do for i in 1 2 3 4 5 6; do noctalia msg brightness-set $o 100 && break; sleep 2; done; done"
 theme_mode_changed = "~/.config/wm/scripts/darkmode.sh apply"
 wallpaper_changed = "ln -sfn \"$NOCTALIA_WALLPAPER_PATH\" ~/.cache/noctalia/wallpaper"   # LibreWolf's new tab (prefs.js)
 

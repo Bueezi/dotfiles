@@ -16,7 +16,7 @@ in
     man-pages man-pages-posix
     nvd
     gdu
-    file tree wget ripgrep fd xxd gnumake
+    file tree wget aria2 ripgrep fd xxd gnumake
     lsof psmisc dnsutils
     pciutils usbutils lm_sensors smartmontools nvme-cli
     exfatprogs
