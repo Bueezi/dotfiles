@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   # Latest release: its tool is built locally
@@ -7,7 +7,7 @@
 
   boot = {
     loader = {
-      timeout = 0;
+      timeout = lib.mkDefault 0;
       systemd-boot.enable = false;   # Lanzaboote instead, which reads the two below
       systemd-boot.configurationLimit = 3;
       systemd-boot.editor = false;   # else anyone at the keyboard can boot init=/bin/sh

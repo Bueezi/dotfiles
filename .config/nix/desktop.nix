@@ -16,6 +16,29 @@
         "x-gvfs-show" "x-gvfs-name=hdd"
       ];
     };
+    # Menu with Windows; the default stays NixOS
+    boot.loader.timeout = 3;
+    # systemd-boot only lists Windows from its own ESP: copy Windows Boot Manager over from the NVMe's
+    systemd.services.windows-boot-entry = {
+      wantedBy = [ "multi-user.target" ];
+      after = [ "boot.mount" ];
+      path = with pkgs; [ util-linux gawk rsync ];
+      serviceConfig.Type = "oneshot";
+      script = ''
+        own=$(findmnt -no SOURCE /boot)
+        for dev in $(lsblk -rpno PATH,PARTTYPE | awk '$2 == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" { print $1 }'); do
+          [ "$dev" = "$own" ] && continue
+          mnt=$(mktemp -d)
+          if mount -o ro "$dev" "$mnt"; then
+            if [ -f "$mnt/EFI/Microsoft/Boot/bootmgfw.efi" ]; then
+              rsync -rt --modify-window=1 --delete "$mnt/EFI/Microsoft/" /boot/EFI/Microsoft/
+            fi
+            umount "$mnt"
+          fi
+          rmdir "$mnt"
+        done
+      '';
+    };
     boot.kernelModules = [ "i2c-dev" ];
     # Claims the RAM's SPD addresses, so OpenRGB skipped the sticks
     boot.blacklistedKernelModules = [ "spd5118" ];
