@@ -23,7 +23,8 @@ NixOS 26.11, channel-based (not a flake system). Per machine: `laptop.nix` / `de
   - NixOS: a throwaway config in a scratch dir (never `~`), for both `isLaptop` values, then `nix-instantiate '<nixpkgs/nixos>' -A system -I nixos-config=<file>`. Boot-level changes: `nix-build '<nixpkgs/nixos>' -A vm`.
     ```nix
     { ... }: { imports = [ /home/ben/.config/nix/header.nix ]; _module.args.isLaptop = false;
-               fileSystems."/" = { device = "/dev/null"; fsType = "ext4"; }; }
+               fileSystems."/" = { device = "/dev/null"; fsType = "ext4"; };
+               boot.initrd.luks.devices.cryptroot.device = "/dev/null"; }
     ```
     A pure reorganisation can be proven: the system `.drv` must stay the same (sort order-sensitive lists like `systemPackages` first, or compare them as sets).
   - Looks: `umbriel-nested` (Umbriel in a window, own D-Bus session).
