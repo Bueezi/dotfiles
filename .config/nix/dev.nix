@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, isWsl, ... }:
 
 let
   # Helix plugins (loaded in helix/init.scm): main, locked in noctalia/flake.lock until `rb -u`
@@ -9,6 +9,20 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
+    # Helix with plugin support
+    (symlinkJoin {
+      name = "helix"; paths = [ steelix ]; nativeBuildInputs = [ makeWrapper ];
+      postBuild = "wrapProgram $out/bin/hx --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" "tmux-navigator" ])}";
+    })
+    nodejs typst rustc cargo lua ruby nim nimble podman-compose sqlite-interactive # nimlangserver crashes without nimble
+    distrobox
+    gdb openssl
+    lldb dosfstools
+    basedpyright clang-tools vscode-langservers-extracted typescript-language-server typescript
+    tailwindcss-language-server emmet-language-server rust-analyzer bash-language-server shellcheck intelephense sqls nixd ruff
+    texlab tinymist taplo yaml-language-server marksman lua-language-server ruby-lsp nimlangserver
+    eslint
+  ] ++ lib.optionals (!isWsl) [
     (makeDesktopItem {
       name = "helix"; desktopName = "Helix"; exec = "foot hx %F";
       mimeTypes = [ "text/plain" ]; categories = [ "Development" "TextEditor" ];
@@ -18,20 +32,8 @@ in
       name = "vscodium"; paths = [ vscodium ]; nativeBuildInputs = [ makeWrapper ];
       postBuild = "wrapProgram $out/bin/codium --add-flags --password-store=gnome-libsecret";
     })
-    # Helix with plugin support
-    (symlinkJoin {
-      name = "helix"; paths = [ steelix ]; nativeBuildInputs = [ makeWrapper ];
-      postBuild = "wrapProgram $out/bin/hx --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" "tmux-navigator" ])}";
-    })
-    nodejs typst rustc cargo lean4 lua ruby nim nimble podman-compose sqlite-interactive # nimlangserver crashes without nimble
-    distrobox distroshelf
-    android-tools
-    (texliveBasic.withPackages (ps: with ps; [ collection-latex collection-latexrecommended collection-fontsrecommended collection-fontsextra collection-latexextra collection-langeuropean latexmk ])) gdb openssl
-    lldb imhex dosfstools
-    basedpyright clang-tools vscode-langservers-extracted typescript-language-server typescript
-    tailwindcss-language-server emmet-language-server rust-analyzer bash-language-server shellcheck intelephense sqls nixd ruff
-    texlab tinymist taplo yaml-language-server marksman lua-language-server ruby-lsp nimlangserver
-    eslint
+    distroshelf android-tools imhex
+    lean4 (texliveBasic.withPackages (ps: with ps; [ collection-latex collection-latexrecommended collection-fontsrecommended collection-fontsextra collection-latexextra collection-langeuropean latexmk ]))   # 5 GiB: not in WSL
   ];
 
   environment.sessionVariables = {

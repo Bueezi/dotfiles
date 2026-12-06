@@ -9,6 +9,7 @@ sudo nixos-rebuild switch --no-reexec "$@" || exit
 if [ "$old" != "$(readlink /run/current-system)" ] && command -v nvd >/dev/null; then
     nvd diff "$old" /run/current-system
 fi
+[ -z "$WSL_DISTRO_NAME" ] || exit 0   # VSCodium is a Windows app there
 have=$(codium --list-extensions 2>/dev/null | tr 'A-Z' 'a-z')
 grep -v '^\s*\(#\|$\)' "$HOME/.config/VSCodium/extensions" | while read -r e; do
     echo "$have" | grep -qx "$e" || codium --install-extension "$e" >/dev/null 2>&1 || echo "rb: no $e"

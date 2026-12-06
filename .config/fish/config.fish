@@ -3,7 +3,7 @@ set -gx C_INCLUDE_PATH ~/code/c/lib
 
 if status is-interactive
     # Light mode: switch this foot window to its light colours
-    if test "$(dconf read /org/gnome/desktop/interface/color-scheme 2>/dev/null)" = "'prefer-light'"
+    if command -q dconf; and test "$(dconf read /org/gnome/desktop/interface/color-scheme 2>/dev/null)" = "'prefer-light'"
         set -l term (ps -o ppid= -p $fish_pid | string trim)
         test "$(ps -o comm= -p $term)" = foot; and kill -USR2 $term
     end

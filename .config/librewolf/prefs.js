@@ -25,8 +25,9 @@ pref("services.sync.prefs.sync.browser.newtabpage.activity-stream.showSearch", f
 defaultPref("browser.tabs.closeWindowWithLastTab", false);
 defaultPref("browser.download.useDownloadDir", true);   // LibreWolf asks every time
 
-// Settings' own custom new tab wallpaper still draws over the one below
-Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService)
+// Settings' own custom new tab wallpaper still draws over the one below.
+// No Components on Windows (sandboxed autoconfig): skipped there, else every line after it would be
+if (typeof Components !== "undefined") Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService)
   .addObserver({ observe() {
     const Cc = Components.classes, Ci = Components.interfaces;
     const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);

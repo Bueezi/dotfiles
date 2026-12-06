@@ -16,4 +16,5 @@
     ./webapps.nix
     ./noctalia.nix
   ];
+  _module.args.isWsl = false;   # wsl.nix: the same modules, without the desktop
 }

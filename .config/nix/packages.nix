@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, isWsl, ... }:
 
 let
   # main, locked in noctalia/flake.lock until `rb -u`
@@ -6,18 +6,25 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
-    bc gh gcc htop btop powertop fastfetch cowsay
-    wl-clipboard zip unzip p7zip ffmpeg jq wl-mirror
+    bc gh gcc htop btop fastfetch cowsay
+    zip unzip p7zip jq
     imagemagick
-    hyprpicker
     starship
-    cava cmatrix pipes
-    freerdp
+    cmatrix pipes
     man-pages man-pages-posix
     nvd
     gdu
     file tree wget aria2 ripgrep fd xxd gnumake
     lsof psmisc dnsutils
+    yazi glib tmux # glib: gio, for yazi's gvfs plugin
+    ((callPackage "${builtins.fetchTarball {
+      url = "https://github.com/areofyl/fetch/archive/${lock.fetch.locked.rev}.tar.gz"; sha256 = lock.fetch.locked.narHash;
+    }}/nix/package.nix" { }).overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''sed -i -E '/(pct|capacity) >=/ s/"(31|32|93)"/"38;5;248"/g' fetch.c'';
+    }))
+  ] ++ lib.optionals (!isWsl) [
+    ffmpeg claude-code
+    powertop wl-clipboard wl-mirror hyprpicker cava freerdp
     pciutils usbutils lm_sensors smartmontools nvme-cli
     exfatprogs
     librewolf mpv qbittorrent
@@ -26,17 +33,10 @@ in
     # Latest release, not main: built from source, so every commit would be a long rebuild
     (builtins.getFlake "github:yapfast/yapfast/${(builtins.fromJSON (builtins.readFile
       (builtins.fetchurl "https://api.github.com/repos/yapfast/yapfast/releases/latest"))).tag_name}").packages.${stdenv.hostPlatform.system}.yapfast
-    yazi glib tmux # glib: gio, for yazi's gvfs plugin
-    claude-code
     (builtins.getFlake "github:aaddrick/claude-desktop-debian/${lock.claude-desktop.locked.rev}").packages.${stdenv.hostPlatform.system}.default
-    ((callPackage "${builtins.fetchTarball {
-      url = "https://github.com/areofyl/fetch/archive/${lock.fetch.locked.rev}.tar.gz"; sha256 = lock.fetch.locked.narHash;
-    }}/nix/package.nix" { }).overrideAttrs (old: {
-      postPatch = (old.postPatch or "") + ''sed -i -E '/(pct|capacity) >=/ s/"(31|32|93)"/"38;5;248"/g' fetch.c'';
-    }))
   ];
 
-  programs.chromium = {
+  programs.chromium = lib.mkIf (!isWsl) {
     enable = true;
     extraOpts = {
       DefaultSearchProviderEnabled = true;
@@ -53,5 +53,5 @@ in
   };
 
   # Electron doesn't know "umbriel" and falls back to basic_text: Claude signed out at every start
-  environment.sessionVariables.CLAUDE_PASSWORD_STORE = "gnome-libsecret";
+  environment.sessionVariables.CLAUDE_PASSWORD_STORE = lib.mkIf (!isWsl) "gnome-libsecret";
 }
