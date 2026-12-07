@@ -127,11 +127,11 @@
     "umbriel": {
       "flake": false,
       "locked": {
-        "lastModified": 1796490495,
-        "narHash": "sha256-dRLnYz0GVvwsaJdEkXk+TAEV/yXWJWCjBv9ras2pz2s=",
+        "lastModified": 1796503210,
+        "narHash": "sha256-9yQhW5xBR+63e73YS+FfknHGMdG3ECA4pTM3KxI4LWA=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "b08b9745655d717acbbee7de2b148b11ef232ac4",
+        "rev": "5fa23adabeec62fccdfae13c797df838673ce60e",
         "type": "github"
       },
       "original": {
