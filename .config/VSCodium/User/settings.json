@@ -2,7 +2,7 @@
     "workbench.iconTheme": "material-icon-theme",
     "material-icon-theme.folders.color": "#9e9e9e",
     "editor.fontFamily": "'Iosevka Nerd Font', monospace",
-    "editor.fontSize": 20,
+    "editor.fontSize": 27,
     "editor.fontLigatures": true,
     "terminal.integrated.fontFamily": "'Iosevka Nerd Font'",
     "editor.minimap.enabled": false,
@@ -25,6 +25,8 @@
     // Lean comes from Nix, without elan: else it warns at every start
     "lean4.showSetupWarnings": false,
     "git.openRepositoryInParentFolders": "never",
+    // Umbriel's caps:escape: the default ("code") reads the physical key, still CapsLock
+    "keyboard.dispatch": "keyCode",
     "editor.cursorStyle": "block",
     "editor.cursorBlinking": "solid",
     // Dance-Helix's modes, minus the box it draws round the old cursor on leaving normal mode (flashed on every i/a)
