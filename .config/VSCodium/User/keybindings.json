@@ -1,0 +1,27 @@
+// j/k by wrapped line, like Helix (Dance's own moves go by real lines)
+[
+    {
+        "key": "j",
+        "command": "cursorMove",
+        "args": { "to": "down", "by": "wrappedLine" },
+        "when": "editorTextFocus && dance.mode == 'helix/normal'"
+    },
+    {
+        "key": "k",
+        "command": "cursorMove",
+        "args": { "to": "up", "by": "wrappedLine" },
+        "when": "editorTextFocus && dance.mode == 'helix/normal'"
+    },
+    {
+        "key": "j",
+        "command": "cursorMove",
+        "args": { "to": "down", "by": "wrappedLine", "select": true },
+        "when": "editorTextFocus && dance.mode == 'helix/select'"
+    },
+    {
+        "key": "k",
+        "command": "cursorMove",
+        "args": { "to": "up", "by": "wrappedLine", "select": true },
+        "when": "editorTextFocus && dance.mode == 'helix/select'"
+    }
+]

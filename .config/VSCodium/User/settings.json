@@ -2,7 +2,7 @@
     "workbench.iconTheme": "material-icon-theme",
     "material-icon-theme.folders.color": "#9e9e9e",
     "editor.fontFamily": "'Iosevka Nerd Font', monospace",
-    "editor.fontSize": 27,
+    "editor.fontSize": 22,
     "editor.fontLigatures": true,
     "terminal.integrated.fontFamily": "'Iosevka Nerd Font'",
     "editor.minimap.enabled": false,
@@ -47,5 +47,6 @@
                 "until": [["mode-did-change", { "include": "normal" }], ["selections-did-change"]]
             }]]
         }
-    }
+    },
+    "editor.wordWrap": "on"
 }
