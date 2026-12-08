@@ -1,11 +1,23 @@
 { lib, pkgs, isLaptop, ... }:
 
+let
+  # Proton prefixes on NTFS break (Cyberpunk did): each library's compatdata lives on ext4
+  compatdata = drive: {
+    device = "/home/ben/.local/share/compatdata/${drive}";
+    fsType = "none";
+    options = [ "bind" "nofail" "x-systemd.after=systemd-tmpfiles-setup.service" ];
+  };
+in
 {
   config = lib.mkIf (!isLaptop) {
     fileSystems."/mnt/nvme" = {
-      device = "/dev/disk/by-uuid/b2eb90c5-7585-4519-83e9-91808d894f17";
-      fsType = "ext4";
-      options = [ "nofail" "x-systemd.device-timeout=5s" "x-gvfs-show" "x-gvfs-name=nvme" ];
+      device = "/dev/disk/by-partuuid/40d0209f-4b9d-4481-9fa5-3fe66a26a2a3";
+      fsType = "ntfs3";
+      options = [
+        "nofail" "x-systemd.device-timeout=5s"
+        "uid=1000" "gid=100" "umask=022"
+        "x-gvfs-show" "x-gvfs-name=nvme"
+      ];
     };
     fileSystems."/mnt/hdd" = {
       device = "/dev/disk/by-uuid/005AA8F65AA8EA1C";
@@ -16,6 +28,13 @@
         "x-gvfs-show" "x-gvfs-name=hdd"
       ];
     };
+    fileSystems."/mnt/nvme/SteamLibrary/steamapps/compatdata" = compatdata "nvme";
+    fileSystems."/mnt/hdd/SteamLibrary/steamapps/compatdata" = compatdata "hdd";
+    systemd.tmpfiles.rules = [
+      "d /home/ben/.local/share/compatdata 0755 ben users -"
+      "d /home/ben/.local/share/compatdata/nvme 0755 ben users -"
+      "d /home/ben/.local/share/compatdata/hdd 0755 ben users -"
+    ];
     # Menu with Windows; the default stays NixOS
     boot.loader.timeout = 3;
     # systemd-boot only lists Windows from its own ESP: copy Windows Boot Manager over from the NVMe's
