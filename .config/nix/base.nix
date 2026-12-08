@@ -1,25 +1,37 @@
 { lib, pkgs, ... }:
 
+let
+  # Windows' wallpaper (sync repo), cropped to 16:9: a smaller file for Limine to decode
+  wallpaper = /home/ben/Documents/sync/wp/active/haven/wallhaven-po5ykj.jpg;
+in
 {
-  # Latest release: its tool is built locally
-  imports = [ (builtins.getFlake "github:nix-community/lanzaboote/${(builtins.fromJSON (builtins.readFile
-    (builtins.fetchurl "https://api.github.com/repos/nix-community/lanzaboote/releases/latest"))).tag_name}").nixosModules.lanzaboote ];
-
   boot = {
     loader = {
       timeout = lib.mkDefault 0;
-      systemd-boot.enable = false;   # Lanzaboote instead, which reads the two below
-      systemd-boot.configurationLimit = 3;
-      systemd-boot.editor = false;   # else anyone at the keyboard can boot init=/bin/sh
       efi.canTouchEfiVariables = true;
-    };
-    # Keys made at first boot, enrolled by systemd-boot at a boot in Setup Mode
-    # (with Microsoft's: the GPU's option ROM is signed by them)
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-      autoGenerateKeys.enable = true;
-      autoEnrollKeys.enable = true;
+      limine = {
+        enable = true;
+        maxGenerations = 3;
+        # Keys made at install in /var/lib/sbctl, enrolled by hand (install.txt). sbctl signs Limine;
+        # Limine checks kernels and initrds against the hashes in its config, which is enrolled into it.
+        secureBoot = { enable = true; autoGenerateKeys = true; };
+        # Windows' own boot manager, signed by Microsoft (enrolled with -m)
+        extraEntries = ''
+          /Windows
+            protocol: efi
+            path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
+        '';
+        style = {
+          # NixOS' grey one until sync is cloned (not on the install ISO)
+          wallpapers = lib.mkIf (builtins.pathExists wallpaper) [
+            (pkgs.runCommand "boot-wallpaper.jpg" { } ''
+              ${pkgs.imagemagick}/bin/magick ${wallpaper} -resize 2560x1440^ -gravity center -extent 2560x1440 -quality 90 $out
+            '')
+          ];
+          interface = { brandingColor = "F0A070"; helpColor = "E0A878"; helpColorBright = "FFD08A"; };
+          graphicalTerminal = { foreground = "F3E3CF"; background = "80140A05"; font.scale = "2x2"; };
+        };
+      };
     };
     initrd.luks.devices.cryptroot.crypttabExtraOpts = [ "tpm2-device=auto" ];
     kernelPackages = pkgs.linuxPackages_latest; # RDNA4 needs a recent kernel
@@ -67,8 +79,7 @@
     cpu.amd.updateMicrocode = true;
   };
 
-  services.fwupd.enable = true;
-  systemd.services.fwupd-efi.after = [ "generate-sb-keys.service" ];   # signs with Lanzaboote's keys
+  services.fwupd.enable = true;   # Limine's module signs its EFI app with the sbctl keys
 
   # Gamakay NS68 keyboard config over WebHID (gearhub.top). 70-: uaccess must come before 73-seat-late
   services.udev.packages = [

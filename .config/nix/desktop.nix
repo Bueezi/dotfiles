@@ -7,27 +7,22 @@ let
     fsType = "none";
     options = [ "bind" "nofail" "x-systemd.after=systemd-tmpfiles-setup.service" ];
   };
+  # Windows' drives
+  ntfs = device: name: {
+    inherit device;
+    fsType = "ntfs3";
+    options = [
+      "nofail" "x-systemd.device-timeout=5s"
+      "uid=1000" "gid=100" "umask=022"
+      "x-gvfs-show" "x-gvfs-name=${name}"
+    ];
+  };
 in
 {
   config = lib.mkIf (!isLaptop) {
-    fileSystems."/mnt/nvme" = {
-      device = "/dev/disk/by-partuuid/40d0209f-4b9d-4481-9fa5-3fe66a26a2a3";
-      fsType = "ntfs3";
-      options = [
-        "nofail" "x-systemd.device-timeout=5s"
-        "uid=1000" "gid=100" "umask=022"
-        "x-gvfs-show" "x-gvfs-name=nvme"
-      ];
-    };
-    fileSystems."/mnt/hdd" = {
-      device = "/dev/disk/by-uuid/005AA8F65AA8EA1C";
-      fsType = "ntfs3";
-      options = [
-        "nofail" "x-systemd.device-timeout=5s"
-        "uid=1000" "gid=100" "umask=022"
-        "x-gvfs-show" "x-gvfs-name=hdd"
-      ];
-    };
+    fileSystems."/mnt/c" = ntfs "/dev/disk/by-partuuid/1df93d10-3f58-4813-93f9-d43e0120228f" "c";
+    fileSystems."/mnt/nvme" = ntfs "/dev/disk/by-partuuid/40d0209f-4b9d-4481-9fa5-3fe66a26a2a3" "nvme";
+    fileSystems."/mnt/hdd" = ntfs "/dev/disk/by-uuid/005AA8F65AA8EA1C" "hdd";
     fileSystems."/mnt/nvme/SteamLibrary/steamapps/compatdata" = compatdata "nvme";
     fileSystems."/mnt/hdd/SteamLibrary/steamapps/compatdata" = compatdata "hdd";
     systemd.tmpfiles.rules = [
@@ -37,7 +32,8 @@ in
     ];
     # Menu with Windows; the default stays NixOS
     boot.loader.timeout = 3;
-    # systemd-boot only lists Windows from its own ESP: copy Windows Boot Manager over from the NVMe's
+    boot.loader.limine.style.interface.resolution = "2560x1440";
+    # Limine's Windows entry boots from its own ESP: copy Windows Boot Manager over from the NVMe's
     systemd.services.windows-boot-entry = {
       wantedBy = [ "multi-user.target" ];
       after = [ "boot.mount" ];

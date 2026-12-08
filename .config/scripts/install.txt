@@ -48,18 +48,22 @@ cu
 # Then log in to the desktop again (quit Umbriel: Mod+Shift+M).
 
 
-# Secure Boot (Lanzaboote)
+# Secure Boot (Limine + sbctl)
 
-# The first boot made the keys (/var/lib/sbctl). systemd-boot enrolls them, with Microsoft's
-# (the GPU's option ROM is signed by them), at a boot with the firmware in Setup Mode.
+# Secure Boot stays off until here. The install (else the first rb) made the keys (/var/lib/sbctl)
+# and signed Limine with them; every rb signs it again.
+sudo sbctl status   # Installed: sbctl is installed
 systemctl reboot --firmware-setup
 
 # In the firmware: delete ONLY the Platform Key (PK). Never "Clear Secure Boot Keys" / "clear all keys":
 # that also wipes the dbx (the revoked boot loaders). Lost it anyway: restore the factory keys first.
 # ASRock (desktop, A620M Pro RS): Advanced (F6) > Security > Secure Boot > Secure Boot Mode [Custom]
 #   > Key Management > Platform Key(PK) > Delete. F10.
-# Boot: "Enrolling secure boot keys from directory: \loader\keys\auto". Press nothing, let it count down.
-# Back in the firmware: Secure Boot [Enabled]. ASRock: keep Secure Boot Mode on [Custom]
+# Back in NixOS, in Setup Mode now: enroll the keys, with Microsoft's
+# (the GPU's option ROM and Windows' boot manager are signed by them).
+sudo sbctl enroll-keys --microsoft
+systemctl reboot --firmware-setup
+# In the firmware: Secure Boot [Enabled]. ASRock: keep Secure Boot Mode on [Custom]
 # ([Standard] reloads ASRock's own keys over yours). F10.
 
 # Check: Setup Mode Disabled, Secure Boot Enabled, Vendor Keys "microsoft" (no "builtin-PK": the vendor's PK is still there)
