@@ -29,6 +29,7 @@
     (merge-keybindings oil-keys
       (hash \"normal\" (hash \"-\" \":oil-up\" \"ret\" \":oil-enter\" \"C-s\" \":oil-save\")))
     (set-global-buffer-or-extension-keymap (hash OIL-BUFFER-NAME oil-keys))
+    (oil-configure! #false #true)
     (oil)"))
 (provide open-oil)
 
