@@ -1,10 +1,25 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, modulesPath, ... }:
 
 let
+  # NixOS' Limine module, its menu as NixOS, Windows (extraEntries), then the generations collapsed
+  limineDir = modulesPath + "/system/boot/loader/limine";
+  patch = file: pairs: builtins.toFile file (lib.foldl' (text: p:
+    let new = builtins.replaceStrings [ (lib.head p) ] [ (lib.last p) ] text;
+    in if new == text then throw "base.nix: the Limine patch no longer applies to ${file}" else new
+  ) (builtins.readFile (limineDir + "/${file}")) pairs);
+  limineInstall = patch "limine-install.py" [
+    [ ''f"/+{config('distroName')} {group_name}\n"'' ''f"/{config('distroName')} {group_name}\n"'' ]
+    [ "config_file = config_header + config_file" ''config_file = config_header + str(config("extraEntries")) + config_file'' ]
+    [ ''config_file += str(config("extraEntries"))'' "" ]
+  ];
+  limineModule = patch "limine.nix" [ [ "./limine-install.py" "${limineInstall}" ] ];
   # Windows' wallpaper (sync repo), cropped to 16:9: a smaller file for Limine to decode
   wallpaper = /home/ben/Documents/sync/wp/active/haven/wallhaven-po5ykj.jpg;
 in
 {
+  disabledModules = [ "system/boot/loader/limine/limine.nix" ];
+  imports = [ limineModule ];
+
   boot = {
     loader = {
       timeout = lib.mkDefault 0;   # menu once anyway: systemctl reboot --boot-loader-menu=10
