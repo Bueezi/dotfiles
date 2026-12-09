@@ -19,6 +19,8 @@ pref("sidebar.verticalTabs", true);
 pref("sidebar.visibility", "always-show");
 defaultPref("browser.compactmode.show", true);
 defaultPref("browser.uidensity", 1);
+// Reads chrome/userChrome.css + userContent.css: only Windows has them (black UI, wsl.nix)
+defaultPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 // Locked and kept out of Sync: else it got reset while running
 lockPref("browser.newtabpage.activity-stream.showSearch", false);
 pref("services.sync.prefs.sync.browser.newtabpage.activity-stream.showSearch", false);

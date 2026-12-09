@@ -1,0 +1,24 @@
+/* Windows only (wsl.nix copies it into each profile's chrome folder): black UI in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color-canvas: #000 !important;
+    --toolbox-bgcolor: #000 !important;
+    --toolbox-bgcolor-inactive: #000 !important;
+    --toolbox-non-lwt-bgcolor: #000 !important;
+    --lwt-accent-color: #000 !important;
+    --lwt-accent-color-inactive: #000 !important;
+    --toolbar-bgcolor: #000 !important;
+    --toolbar-field-background-color: #121212 !important;
+    --toolbar-field-focus-background-color: #121212 !important;
+    --urlbar-box-bgcolor: #121212 !important;
+    --urlbarView-highlight-background: #262626 !important;
+    --sidebar-background-color: #000 !important;
+    --tabpanel-background-color: #000 !important;
+    --tab-selected-bgcolor: #262626 !important;
+    --tab-hover-background-color: #1a1a1a !important;
+    --arrowpanel-background: #0d0d0d !important;
+  }
+  #navigator-toolbox, #nav-bar, #TabsToolbar, #browser, #sidebar-main, #sidebar-box, #tabbrowser-tabbox {
+    background-color: #000 !important;
+  }
+}

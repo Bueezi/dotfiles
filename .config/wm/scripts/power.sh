@@ -15,9 +15,11 @@ auth() {
     notify-send -a power -i system-run-symbolic "$1" "Started, running in the background"
 }
 
+# Here, not in rb: its failure is reported and sudo asked again before the window hides
 sync_first() {
     echo "==> Sync (cu)"
     cu || { failed+=" Sync"; echo "    Sync failed, using the local config"; }
+    export RB_NO_CU=1
     echo
     # sudo's cached password may have run out during a long cu
     sudo -n true 2>/dev/null || { show; sudo -v; hide; }

@@ -1,0 +1,12 @@
+/* Windows only, like userChrome.css: new tab, blank and settings pages black in dark mode */
+@-moz-document url-prefix("about:") {
+  @media (prefers-color-scheme: dark) {
+    :root, body {
+      --newtab-background-color: #000 !important;
+      --newtab-background-color-secondary: #121212 !important;
+      --in-content-page-background: #000 !important;
+      --background-color-canvas: #000 !important;
+      background-color: #000 !important;
+    }
+  }
+}

@@ -81,17 +81,22 @@ in
     [ "#fab79c" "#e2bfb2" "#d0c888" "#ffb4ab" "#9f8d87" "#d6c2bb" ]
     (builtins.readFile ../noctalia/templates/starship.toml));
 
-  # LibreWolf on Windows reads its prefs here; the Noctalia part skips itself there (no Components)
+  # LibreWolf on Windows reads its prefs here (the Noctalia part skips itself there: no Components),
+  # and the black userChrome/userContent from each profile's chrome folder
   systemd.user.services.librewolf-prefs = {
     wantedBy = [ "default.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.coreutils}/bin/install -Dm644 %h/.config/librewolf/prefs.js ${winHome}/.librewolf/librewolf.overrides.cfg";
-    };
+    serviceConfig.Type = "oneshot";
+    script = ''
+      lw=$HOME/.config/librewolf
+      install -Dm644 $lw/prefs.js ${winHome}/.librewolf/librewolf.overrides.cfg
+      for p in ${winHome}/AppData/Roaming/librewolf/Profiles/*/; do
+        if [ -d "$p" ]; then install -Dm644 -t "$p/chrome" $lw/userChrome.css $lw/userContent.css; fi
+      done
+    '';
   };
   systemd.user.paths.librewolf-prefs = {
     wantedBy = [ "default.target" ];
-    pathConfig.PathChanged = "%h/.config/librewolf/prefs.js";
+    pathConfig.PathChanged = map (f: "%h/.config/librewolf/${f}") [ "prefs.js" "userChrome.css" "userContent.css" ];
   };
 
   system.stateVersion = "26.05";

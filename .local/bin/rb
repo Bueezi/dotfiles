@@ -1,5 +1,9 @@
 #!/bin/sh
-# rb [-u]: rebuild (and upgrade)
+# rb [-u]: sync (cu), rebuild (and upgrade)
+# Offline or failed: rebuild what's here; stopped mid-rebase: the files may have conflict markers.
+# RB_NO_CU: the caller already ran it (power.sh)
+[ -n "$RB_NO_CU" ] || cu || echo "rb: cu failed, rebuilding what's here"
+[ ! -d "$HOME/.dotfiles/rebase-merge" ] || { echo "rb: cu stopped mid-rebase, sort it out first" >&2; exit 1; }
 if [ "$1" = -u ]; then
     shift; set -- --upgrade "$@"
     nix flake update --flake ~/.config/nix/noctalia || echo "rb: Umbriel/Noctalia not updated"
