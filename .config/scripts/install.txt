@@ -52,6 +52,8 @@ cu
 
 # Secure Boot stays off until here. The install (else the first rb) made the keys (/var/lib/sbctl)
 # and signed Limine with them; every rb signs it again.
+# A reinstall makes new keys, while the firmware keeps the old install's (Setup Mode Disabled already,
+# but "invalid signature" at boot): delete the PK and enroll again all the same.
 sudo sbctl status   # Installed: sbctl is installed
 systemctl reboot --firmware-setup
 
@@ -70,7 +72,7 @@ systemctl reboot --firmware-setup
 sbctl status
 # a dbx-... line, or the dbx is gone
 ls /sys/firmware/efi/efivars | grep '^dbx-'
-sudo sbctl verify
+sudo sbctl verify   # only limine/BOOTX64.EFI must be ✓: Limine checks kernels by hash, Windows' files are Microsoft's
 
 # The factory dbx is old: take Microsoft's current one (UEFI dbx), then reboot.
 fwupdmgr update
