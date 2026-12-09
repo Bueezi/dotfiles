@@ -7,7 +7,7 @@ in
 {
   boot = {
     loader = {
-      timeout = lib.mkDefault 0;
+      timeout = lib.mkDefault 0;   # menu once anyway: systemctl reboot --boot-loader-menu=10
       efi.canTouchEfiVariables = true;
       limine = {
         enable = true;
@@ -15,12 +15,6 @@ in
         # Keys made at install in /var/lib/sbctl, enrolled by hand (install.txt). sbctl signs Limine;
         # Limine checks kernels and initrds against the hashes in its config, which is enrolled into it.
         secureBoot = { enable = true; autoGenerateKeys = true; };
-        # Windows' own boot manager, signed by Microsoft (enrolled with -m)
-        extraEntries = ''
-          /Windows
-            protocol: efi
-            path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
-        '';
         style = {
           # NixOS' grey one until sync is cloned (not on the install ISO)
           wallpapers = lib.mkIf (builtins.pathExists wallpaper) [

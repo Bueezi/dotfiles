@@ -30,8 +30,14 @@ in
       "d /home/ben/.local/share/compatdata/nvme 0755 ben users -"
       "d /home/ben/.local/share/compatdata/hdd 0755 ben users -"
     ];
-    # Menu with Windows; the default stays NixOS
-    boot.loader.timeout = 3;
+    # Menu waits for a choice: no timeout
+    boot.loader.timeout = null;
+    # Windows' own boot manager, signed by Microsoft (enrolled with -m)
+    boot.loader.limine.extraEntries = ''
+      /Windows
+        protocol: efi
+        path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
+    '';
     boot.loader.limine.style.interface.resolution = "2560x1440";
     # Limine's Windows entry boots from its own ESP: copy Windows Boot Manager over from the NVMe's
     systemd.services.windows-boot-entry = {
