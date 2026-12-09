@@ -36,6 +36,7 @@ X = "select_line_above"
 [keys.normal.space]
 x = ":toggle end-of-line-diagnostics hint disable"
 q = ":buffer-close"
+Q = ":buffer-close!"
 # Save, compile and run in the Alt+t shell pane (tmux/term.sh); M asks for arguments, A-m runs it in gdb
 m = [":w", ':sh sh ~/.config/tmux/term.sh run "$TMUX_PANE" "$(realpath "%{buffer_name}")"']
 M = [":w", ':sh sh ~/.config/tmux/term.sh run "$TMUX_PANE" "$(realpath "%{buffer_name}")" ask']

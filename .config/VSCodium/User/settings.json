@@ -48,5 +48,7 @@
             }]]
         }
     },
-    "editor.wordWrap": "on"
+    "editor.wordWrap": "on",
+    // Room under the cursor, so autocomplete opens below (no setting for its side)
+    "editor.cursorSurroundingLines": 12
 }
