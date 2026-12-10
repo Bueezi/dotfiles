@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Power menu (Mod+Shift+P). Update/rebuild/sync run in a scratchpad terminal that hides after sudo
 term=(foot --app-id=scratch-power)
+awake=(env RB_AWAKE=1 systemd-inhibit --what=sleep:handle-lid-switch --who=power --why=Updating)
 win() { umbriel windows --json | jq -r 'map(select(.app_id == "scratch-power")) | first | .id // empty'; }
 hide() { umbriel msg window-focus "$(win)" && umbriel msg window-move-to-scratchpad; } >/dev/null
 show() { umbriel msg window-focus "$(win)" >/dev/null; }
@@ -106,9 +107,9 @@ choice=$(printf "${hibernate}󰜉  reboot\n󰒲  sleep\n󰐥  power off\n󰚰  u
 
 [ "$choice" ] || exit 0
 case "$choice" in
-    *"update & power off") exec "${term[@]}" "$0" update-off ;;
-    *update)  exec "${term[@]}" "$0" update ;;
-    *rebuild) exec "${term[@]}" "$0" rebuild ;;
+    *"update & power off") exec "${term[@]}" "${awake[@]}" "$0" update-off ;;
+    *update)  exec "${term[@]}" "${awake[@]}" "$0" update ;;
+    *rebuild) exec "${term[@]}" "${awake[@]}" "$0" rebuild ;;
     *sync)    exec "${term[@]}" "$0" sync ;;
 esac
 
