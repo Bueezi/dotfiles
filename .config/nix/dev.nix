@@ -12,7 +12,8 @@ in
     # Helix with plugin support
     (symlinkJoin {
       name = "helix"; paths = [ steelix ]; nativeBuildInputs = [ makeWrapper ];
-      postBuild = "wrapProgram $out/bin/hx --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" "tmux-navigator" ])}";
+      # -v: info log in ~/.cache/helix/helix.log, to see what the editor loop did last before a freeze
+      postBuild = "wrapProgram $out/bin/hx --add-flags -v --set STEEL_SEARCH_PATHS ${linkFarm "helix-plugins" (map plugin [ "oil" "notify" "smooth-scroll" "tmux-navigator" ])}";
     })
     nodejs typst rustc cargo lua ruby nim nimble podman-compose sqlite-interactive # nimlangserver crashes without nimble
     distrobox

@@ -33,7 +33,7 @@ args = ["-I", "/home/ben/.config/helix/clangd-short.py", "--function-arg-placeho
 
 [[language]]
 name = "c"
-indent = { tab-width = 4, unit = "    " }
+indent = { tab-width = 8, unit = "\t" }
 auto-format = true
 formatter = { command = "python3", args = ["-I", "/home/ben/.config/helix/semi-c.py", "c"] }
 
