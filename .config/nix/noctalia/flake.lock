@@ -3,11 +3,11 @@
     "claude-desktop": {
       "flake": false,
       "locked": {
-        "lastModified": 1796818324,
-        "narHash": "sha256-sEBRtw+Q7+CxZ5s0lrFBcHAM3GzfbhEDACZmUW3uU7c=",
+        "lastModified": 1797037976,
+        "narHash": "sha256-fxdZqgfRK7wsDM3DMDz3cKIuCxiOHo98mkjG2o2M/9A=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "5f30dbbb8dc4efd373a31b917bac289c4b672c51",
+        "rev": "219aa62ad04635a6bfb8d93c1dc760ecf0a6baae",
         "type": "github"
       },
       "original": {
@@ -127,11 +127,11 @@
     "umbriel": {
       "flake": false,
       "locked": {
-        "lastModified": 1796851053,
-        "narHash": "sha256-Hc8vUByUxPi67UvBdv+YbZ4wVHj8wteYsrWe+3uugIQ=",
+        "lastModified": 1797095661,
+        "narHash": "sha256-0GY5a+0RjLc+WwFSI8eDG7ZrP2Oac4QW1Yr5ROhaQqo=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "01ba1e56835f8f4d6a7f68048a42f5d0dd616676",
+        "rev": "29dacd9cc5c6dd276068845c1471a86de26b89aa",
         "type": "github"
       },
       "original": {

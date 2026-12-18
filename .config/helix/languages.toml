@@ -33,12 +33,14 @@ args = ["-I", "/home/ben/.config/helix/clangd-short.py", "--function-arg-placeho
 
 [[language]]
 name = "c"
+file-types = ["c", "h"]
 indent = { tab-width = 8, unit = "\t" }
 auto-format = true
 formatter = { command = "python3", args = ["-I", "/home/ben/.config/helix/semi-c.py", "c"] }
 
 [[language]]
 name = "cpp"
+file-types = ["cc", "hh", "c++", "cpp", "hpp", "ipp", "tpp", "cxx", "hxx", "ixx", "txx", "ino", "C", "H", "cu", "cuh", "cppm", "h++", "ii", "inl", { glob = ".hpp.in" }, { glob = ".h.in" }]
 indent = { tab-width = 4, unit = "    " }
 auto-format = true
 formatter = { command = "python3", args = ["-I", "/home/ben/.config/helix/semi-c.py", "c++"] }

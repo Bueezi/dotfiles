@@ -34,6 +34,8 @@ X = "select_line_above"
 "C-s" = "split_selection_on_newline"
 
 [keys.normal.space]
+f = "file_picker_in_current_directory"
+F = "file_picker"
 x = ":toggle end-of-line-diagnostics hint disable"
 q = ":buffer-close"
 Q = ":buffer-close!"

@@ -32,6 +32,8 @@ dconf write $key/gtk-theme "'$theme'"
 dconf write $key/icon-theme "'$icons'"
 
 pkill -$sig -x foot
+# Pywalfox keeps its own mode (default dark), and LibreWolf's pages follow it
+noctalia firefox-theme $mode >/dev/null 2>&1 &
 [ "$1" = apply ] && exit 0
 
 dconf write $key/color-scheme "'prefer-$mode'"
