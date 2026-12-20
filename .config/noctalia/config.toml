@@ -47,6 +47,7 @@ sunrise = "06:00"
 transition_duration = 400
 
 # One layout per output: DP-2 (2560x1440) and eDP-1 below
+# \u200a in the clock formats: without that slack the last character wraps at scale 1.35
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
@@ -113,7 +114,7 @@ placement_width = 2560.0
 placement_height = 1440.0
 
 [lockscreen_widgets.widget.lockscreen-widget-time.settings]
-format = "{:%H:%M}"
+format = "{:%H:%M}\u200a"
 center_text = true
 background = false
 
@@ -129,7 +130,7 @@ placement_width = 2560.0
 placement_height = 1440.0
 
 [lockscreen_widgets.widget.lockscreen-widget-date.settings]
-format = "{:%a, %b %d}"
+format = "{:%a, %b %d}\u200a"
 center_text = true
 font_family = "Iosevka Nerd Font Mono"
 background = false
@@ -253,7 +254,7 @@ placement_width = 1600.0
 placement_height = 1066.0
 
 [lockscreen_widgets.widget."lockscreen-widget-time@eDP-1".settings]
-format = "{:%H:%M}"
+format = "{:%H:%M}\u200a"
 center_text = true
 background = false
 
@@ -269,7 +270,7 @@ placement_width = 1600.0
 placement_height = 1066.0
 
 [lockscreen_widgets.widget."lockscreen-widget-date@eDP-1".settings]
-format = "{:%a, %b %d}"
+format = "{:%a, %b %d}\u200a"
 center_text = true
 font_family = "Iosevka Nerd Font Mono"
 background = false

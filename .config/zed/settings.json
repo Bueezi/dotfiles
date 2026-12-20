@@ -1,0 +1,42 @@
+{
+  "helix_mode": true,
+  "vim": { "toggle_relative_line_numbers": true },
+  "auto_install_extensions": {
+    "lean4": true,
+    "latex": true,
+    "nix": true,
+    "toml": true,
+    "gruber-darker": true,
+    "material-icon-theme": true
+  },
+  "theme": { "mode": "system", "light": "Gruvbox Light", "dark": "Gruber Darker" },
+  "icon_theme": "Material Icon Theme",
+  "buffer_font_family": "Iosevka Nerd Font",
+  "buffer_font_size": 22,
+  "terminal": { "font_family": "Iosevka Nerd Font" },
+  "cursor_blink": false,
+  "soft_wrap": "editor_width",
+  // Room under the cursor, so autocomplete opens below
+  "vertical_scroll_margin": 12,
+  "diagnostics": { "inline": { "enabled": true } },
+  "telemetry": { "diagnostics": false, "metrics": false },
+  "disable_ai": true,
+  "auto_update": false,
+  // Lean's infoview is a Markdown file: opened as a preview, not as text
+  "markdown_preview": { "open_markdown_files_in_preview": true, "limit_content_width": false },
+  "languages": {
+    "Lean 4": { "semantic_tokens": "combined" },
+    "Nix": { "language_servers": ["nixd", "!nil"] }
+  },
+  "lsp": {
+    "lean4-lsp": {
+      // lean-proxy (dev.nix) writes the goals to .lake/InfoView.md. Full path: Zed looks for a bare name in the extension's folder
+      "binary": {
+        "path": "/run/current-system/sw/bin/lean-proxy",
+        "arguments": ["--goals-file", ".lake/InfoView.md", "--", "lake", "serve", "--"]
+      },
+      // The extension's own proxy (0.5.0+) would run on top of it
+      "settings": { "proxy": { "enabled": false } }
+    }
+  }
+}

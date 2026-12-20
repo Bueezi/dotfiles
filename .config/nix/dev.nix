@@ -6,6 +6,16 @@ let
     inherit name;
     path = builtins.fetchTarball { url = "https://github.com/${owner}/${repo}/archive/${rev}.tar.gz"; sha256 = narHash; };
   };
+
+  # Lean's goals as Markdown, for Zed (zed/settings.json). Latest release
+  leanProxy = pkgs.rustPlatform.buildRustPackage rec {
+    pname = "lean-proxy";
+    version = (builtins.fromJSON (builtins.readFile
+      (builtins.fetchurl "https://api.github.com/repos/reuixiy7/zed-lean4/releases/latest"))).tag_name;
+    src = builtins.fetchTarball "https://github.com/reuixiy7/zed-lean4/archive/refs/tags/${version}.tar.gz";
+    cargoLock.lockFile = "${src}/Cargo.lock";
+    buildAndTestSubdir = "proxy";
+  };
 in
 {
   environment.systemPackages = with pkgs; [
@@ -28,11 +38,7 @@ in
       name = "helix"; desktopName = "Helix"; exec = "foot hx %F";
       mimeTypes = [ "text/plain" ]; categories = [ "Development" "TextEditor" ];
     })
-    # A wrapper, not .override: that rebuilt all of VSCodium on every update
-    (symlinkJoin {
-      name = "vscodium"; paths = [ vscodium ]; nativeBuildInputs = [ makeWrapper ];
-      postBuild = "wrapProgram $out/bin/codium --add-flags --password-store=gnome-libsecret";
-    })
+    zed-editor leanProxy
     distroshelf android-tools imhex
     lean4 (texliveBasic.withPackages (ps: with ps; [ collection-latex collection-latexrecommended collection-fontsrecommended collection-fontsextra collection-latexextra collection-langeuropean latexmk ]))   # 5 GiB: not in WSL
   ];
