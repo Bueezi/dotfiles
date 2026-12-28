@@ -1,0 +1,205 @@
+#!/usr/bin/env bash
+# Daily diary in Helix, encrypted on GitHub.
+#
+#   diary setup        first run on each device
+#   diary              write today's entry
+#   diary yesterday    open another day (also: diary 2026-12-24)
+#   diary sync         sync without opening the editor
+#   diary phone        open today's page in Markor (the home screen button runs this)
+#   diary key          print the key (keep it in your password manager)
+#
+# Entries are plain Markdown in Documents/diary. Git encrypts them with git-crypt
+# before they leave the device. GitHub can still see file names (dates),
+# sizes and when you wrote.
+#
+# Optional: DIARY_DIR, DIARY_EDITOR, DIARY_REMOTE.
+set -euo pipefail
+
+phone=
+if [ -n "${TERMUX_VERSION:-}" ]; then phone=1; fi
+
+# On the phone: shared storage, so that Markor can open the entries.
+if [ -n "$phone" ]; then docs=$HOME/storage/shared/Documents; else docs=$HOME/Documents; fi
+dir=${DIARY_DIR:-$docs/diary}
+editor=${DIARY_EDITOR:-hx}
+
+# Android's shared storage belongs to another user, which git refuses by default.
+if [ -n "$phone" ]; then
+  export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+fi
+
+die() { echo "diary: $*" >&2; exit 1; }
+
+configure() {
+  git config user.name diary
+  git config user.email diary@localhost
+  git config commit.gpgsign false
+  # Use the login from `gh auth login`, whatever the global git config says.
+  git config --replace-all credential.helper ''
+  git config --add credential.helper '!gh auth git-credential'
+  # git-crypt stores its full path, which breaks after a NixOS update.
+  git config filter.git-crypt.smudge '"git-crypt" smudge'
+  git config filter.git-crypt.clean '"git-crypt" clean'
+  git config diff.git-crypt.textconv '"git-crypt" diff'
+  # Same day edited on two devices: keep the lines from both.
+  git config merge.diary.name 'decrypt and keep both sides'
+  git config merge.diary.driver 'diary _merge %O %A %B'
+}
+
+setup() {
+  local remote=${DIARY_REMOTE:-} owner key fresh=1
+  [ ! -e "$dir/.git" ] || die "$dir is already set up"
+  if [ -d "$dir" ] && [ -n "$(ls -A "$dir")" ]; then die "$dir is not empty"; fi
+
+  if [ -n "$phone" ] && [ ! -d "$HOME/storage/shared" ]; then
+    die "run 'termux-setup-storage' first and allow file access"
+  fi
+
+  if [ -z "$remote" ]; then
+    gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web
+    owner=$(gh api user --jq .login)
+    if ! gh repo view "$owner/diary" >/dev/null 2>&1; then
+      gh repo create "$owner/diary" --private
+    fi
+    [ "$(gh repo view "$owner/diary" --json isPrivate --jq .isPrivate)" = true ] ||
+      die "$owner/diary is public; make it private first"
+    remote=https://github.com/$owner/diary.git
+  fi
+
+  mkdir -p "$dir"
+  cd "$dir"
+  # If anything below fails, undo it so setup can be run again.
+  trap 'rm -rf "$dir"' EXIT
+  git init -q -b main
+  git remote add origin "$remote"
+  configure
+  git fetch -q origin
+  if git rev-parse -q --verify origin/main >/dev/null; then fresh=; fi
+
+  # Kept outside the repository, so nobody can switch encryption off on GitHub.
+  mkdir -p .git/info
+  echo '* filter=git-crypt diff=git-crypt merge=diary' > .git/info/attributes
+
+  if [ -n "$fresh" ]; then
+    git-crypt init >/dev/null
+    configure
+    echo "Entries are written with the diary command." > README.md
+    sync
+    [ "$(git rev-parse HEAD)" = "$(git rev-parse -q --verify origin/main)" ] || die "first upload failed"
+  else
+    printf 'Paste your diary key: '
+    read -rs key
+    echo
+    base64 -d <<<"$key" > .git/key 2>/dev/null || die "that is not a diary key"
+    git-crypt unlock .git/key || die "that is not a diary key"
+    rm .git/key
+    configure
+    git reset -q --hard origin/main || die "wrong key for this diary"
+    git branch -q -u origin/main
+  fi
+  trap - EXIT
+
+  if [ -n "$phone" ]; then
+    mkdir -p "$HOME/.shortcuts/tasks"
+    printf '#!%s\nexec diary phone\n' "$(command -v bash)" > "$HOME/.shortcuts/tasks/Diary"
+    chmod 700 "$HOME/.shortcuts" "$HOME/.shortcuts/tasks" "$HOME/.shortcuts/tasks/Diary"
+    echo "Ready. Add the Termux:Widget widget to your home screen and tap Diary."
+  else
+    echo "Ready. Run: diary"
+  fi
+  if [ -n "$fresh" ]; then
+    echo
+    echo "Now run 'diary key' and save the result in your password manager."
+    echo "Your other device needs it, and without it nobody can recover the diary."
+  fi
+}
+
+# Refuse to upload anything that is not encrypted.
+check_encrypted() {
+  local range=HEAD id type size
+  if git rev-parse -q --verify origin/main >/dev/null; then range=origin/main..HEAD; fi
+  while read -r id type size; do
+    if [ "$type" != blob ] || [ "$size" = 0 ]; then continue; fi
+    [ "$(git cat-file blob "$id" | od -An -tx1 -N10 | tr -d ' \n')" = 00474954435259505400 ] ||
+      die "found an unencrypted file, nothing was uploaded"
+  done < <(git rev-list --objects "$range" | cut -d' ' -f1 |
+    git cat-file --batch-check='%(objectname) %(objecttype) %(objectsize)')
+}
+
+# One sync at a time; the lock ends with the subshell.
+sync() (
+  mkdir -p "$HOME/.cache"
+  exec 9> "$HOME/.cache/diary.lock"
+  flock 9
+  # Pages that were opened but never written in.
+  git ls-files -z --others -- '*.md' | while IFS= read -r -d '' f; do
+    [ -s "$f" ] || rm -f "$f"
+  done
+  git add -A
+  git diff --cached --quiet || git commit -q -m update
+  local try
+  for try in 1 2 3; do
+    if ! GIT_TERMINAL_PROMPT=0 timeout 20 git fetch -q origin; then
+      echo "Could not reach GitHub. Saved here; it will sync next time."
+      return 0
+    fi
+    if git rev-parse -q --verify origin/main >/dev/null; then
+      git merge -q --no-edit origin/main || die "could not merge; your entries are safe in $dir"
+      if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then return 0; fi
+    fi
+    check_encrypted
+    if GIT_TERMINAL_PROMPT=0 timeout 60 git push -q -u origin main; then return 0; fi
+    sleep "$try"
+  done
+  echo "Could not upload. Saved here; it will sync next time."
+)
+
+# Open today's page in Markor, then upload what gets written.
+on_phone() {
+  local file
+  [ -n "$phone" ] || die "this command is for the phone"
+  # Without a connection, don't keep the page waiting.
+  sync || true
+  file=$(realpath "$dir")/$(date +%F).md
+  [ -e "$file" ] || : > "$file"
+  am start -n net.gsantner.markor/.activity.DocumentActivity \
+    -a android.intent.action.VIEW -t text/markdown --es EXTRA_FILEPATH "$file" >/dev/null
+  # Markor saves by itself, so check every minute for half an hour.
+  # Anything later goes along with the next tap.
+  for _ in {1..30}; do
+    sleep "${DIARY_INTERVAL:-60}"
+    if [ -s "$file" ] && [ -n "$(git status --porcelain)" ]; then sync || true; fi
+  done
+}
+
+# Called by git with three encrypted files: base, ours, theirs.
+merge() {
+  local f
+  for f in "$@"; do
+    git-crypt smudge < "$f" > "$f.plain" 2>/dev/null
+  done
+  git merge-file --union "$2.plain" "$1.plain" "$3.plain"
+  git-crypt clean < "$2.plain" > "$2"
+  rm -f "$1.plain" "$2.plain" "$3.plain"
+}
+
+case ${1:-} in
+  setup) setup; exit ;;
+  _merge) shift; merge "$@"; exit ;;
+  -h | --help | help) sed -n '2,/^set /{/^#/s/^# \{0,1\}//p}' "$0"; exit ;;
+esac
+
+[ -e "$dir/.git" ] || die "run 'diary setup' first"
+cd "$dir"
+
+case ${1:-} in
+  sync) sync ;;
+  phone) on_phone ;;
+  key) git-crypt export-key - | base64 | tr -d '\n'; echo ;;
+  *)
+    day=$(date -d "${*:-today}" +%F) || die "unknown day: $*"
+    sync
+    "$editor" "$day.md" || true
+    sync
+    ;;
+esac

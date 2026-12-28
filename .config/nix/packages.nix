@@ -6,7 +6,7 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
-    bc gh gcc htop btop fastfetch cowsay
+    bc gh git-crypt gcc htop btop fastfetch cowsay
     zip unzip p7zip jq
     imagemagick
     starship
