@@ -411,6 +411,7 @@ show_label = false
 show_label = false
 
 [widget.battery]
+device = "BAT0"   # auto falls back to the mouse on the desktop
 display_mode = "graphic"
 
 [widget.separator]

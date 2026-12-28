@@ -50,7 +50,7 @@ disable_while_typing = true
 scroll_factor = 0.65
 
 [[input.device]]
-name = "CX Wireless mouse -1k dongle Mouse"
+name = "CX Wireless mouse -1k dongle"
 accel_profile = "flat"
 sensitivity = 0.0
 
